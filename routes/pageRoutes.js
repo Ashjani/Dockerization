@@ -216,4 +216,11 @@ router.post('/services/:id/delete', async (req, res) => {
   }
 });
 
+router.get('/api/student', (req, res) => {
+  res.status(200).json({
+    name: 'Ash Alijani',
+    studentId: 's224948386'
+  });
+});
+
 module.exports = router;
