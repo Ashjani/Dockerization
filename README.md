@@ -1,3 +1,47 @@
+# Docker Deployment (SIT725 HD Task)
+
+This section provides instructions on how to build and run the SkillLink application using Docker.
+
+---
+
+### 1. Build the Docker Image
+Navigate to the project's root directory in your terminal and run the following command. This will build the Docker image and tag it as `skilllink-app`.
+ ```sh
+docker build -t skilllink-app .
+```
+---
+
+### 2. Run the Docker Container
+
+Run the image as a container. You must provide the MongoDB connection string and a JWT secret as environment variables.
+```sh
+docker run -p 3000:3000 -e MONGO_URI="mongodb_connection_string" -e JWT_SECRET="our_jwt_secret" --name skilllink-container skilllink-app
+-   `-p 3000:3000` maps the container's port 3000 to computer's port 3000.
+-   `-e MONGO_URI="..."` (**Required**) Replace `mongodb_connection_string` with your our actual URI from your `.env` file.
+-   `-e JWT_SECRET="..."` (**Required**) Replace `our_jwt_secret` with the secret key from our `.env` file.
+```
+
+
+### 3. Access the Application
+
+-   **Main App**: `http://localhost:3000`
+-   **Student ID Endpoint**: `http://localhost:3000/api/student`
+
+#### Expected /api/student Output
+
+The `/api/student` endpoint will return a JSON object with my details:
+
+```json
+{
+  "name": "Ash Alijani",
+  "studentId": "s224948386"
+}
+
+```
+
+
+
+
 # Skill-Sharing Community Platform
 
 Welcome to the official repository for the Skill-Sharing Community Platform project.
